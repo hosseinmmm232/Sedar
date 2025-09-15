@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>Porodo Product Showcase</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff8000, #ffb84d);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      direction: rtl;
+    }
+
+    .product-container {
+      width: 95%;
+      max-width: 400px; /* کمی کوچک‌تر برای جا شدن کامل */
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      overflow: hidden;
+      animation: fadeIn 0.8s ease;
+      margin: auto;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .brand {
+      text-align: center;
+      padding: 10px;
+      background: #fff3e0;
+      border-bottom: 1px solid #ffd699;
+    }
+    .brand img {
+      max-height: 50px;
+      transition: transform 0.3s;
+    }
+    .brand img:hover {
+      transform: scale(1.1);
+    }
+
+    .slider {
+      position: relative;
+      width: 100%;
+      height: 200px; /* کوتاه‌تر برای جا شدن کامل */
+      overflow: hidden;
+      border-radius: 10px;
+    }
+    .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    .slide.active {
+      opacity: 1;
+    }
+
+    .info-box {
+      padding: 15px; /* کمتر شد */
+    }
+    .info-box h2 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      color: #222;
+    }
+    .info-box p {
+      font-size: 0.85rem;
+      color: #555;
+      line-height: 1.4;
+    }
+
+    .colors {
+      display: flex;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .color-circle {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.3s, border 0.3s;
+    }
+    .color-circle:hover {
+      transform: scale(1.15);
+    }
+    .color-circle.active {
+      border-color: #000;
+    }
+
+    .features {
+      margin-top: 10px;
+      padding: 10px;
+      background: #fff8e1;
+      border-radius: 8px;
+    }
+    .features h3 {
+      margin: 0 0 6px;
+      font-size: 0.95rem;
+      color: #333;
+    }
+    .features ul {
+      margin: 0;
+      padding: 0 16px;
+      list-style: disc;
+      font-size: 0.82rem;
+      color: #444;
+    }
+    .features ul li {
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="product-container">
+    <div class="brand">
+      <img src="logo.png" alt="Porodo Logo">
+    </div>
+
+    <div class="slider" id="productSlider">
+      <img src="product1.jpg" alt="Porodo Product 1" class="slide active">
+      <img src="product2.jpg" alt="Porodo Product 2" class="slide">
+      <img src="product3.jpg" alt="Porodo Product 3" class="slide">
+    </div>
+
+    <div class="info-box">
+      <h2>محصول برند Porodo</h2>
+      <p>
+        این محصول با طراحی مدرن و کیفیت عالی ساخته شده است.  
+        رنگ‌های مختلف آن را در تصاویر بالا مشاهده کنید.
+      </p>
+
+      <div class="colors">
+        <div class="color-circle active" style="background: black;" data-slides="product1.jpg,product2.jpg,product3.jpg"></div>
+        <div class="color-circle" style="background: crimson;" data-slides="product-red1.jpg,product-red2.jpg,product-red3.jpg"></div>
+        <div class="color-circle" style="background: royalblue;" data-slides="product-blue1.jpg,product-blue2.jpg,product-blue3.jpg"></div>
+      </div>
+
+      <div class="features">
+        <h3>ویژگی‌ها:</h3>
+        <ul>
+          <li>جنس مقاوم و باکیفیت</li>
+          <li>طراحی مدرن و جذاب</li>
+          <li>هماهنگی با رنگ جعبه محصول</li>
+          <li>مناسب استفاده روزمره</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let slider = document.getElementById('productSlider');
+    let slides = slider.querySelectorAll('.slide');
+    let currentIndex = 0;
+
+    function showNextSlide() {
+      slides[currentIndex].classList.remove('active');
+      currentIndex = (currentIndex + 1) % slides.length;
+      slides[currentIndex].classList.add('active');
+    }
+    setInterval(showNextSlide, 3000);
+
+    const circles = document.querySelectorAll('.color-circle');
+    circles.forEach(circle => {
+      circle.addEventListener('click', () => {
+        circles.forEach(c => c.classList.remove('active'));
+        circle.classList.add('active');
+
+        const slideImages = circle.getAttribute('data-slides').split(',');
+        slider.innerHTML = '';
+        slideImages.forEach((img, i) => {
+          let imageEl = document.createElement('img');
+          imageEl.src = img.trim();
+          imageEl.className = 'slide' + (i === 0 ? ' active' : '');
+          slider.appendChild(imageEl);
+        });
+
+        slides = slider.querySelectorAll('.slide');
+        currentIndex = 0;
+      });
+    });
+  </script>
+
+</body>
+</html>
